@@ -15,7 +15,7 @@ public class Display.MonitorLayoutManager : GLib.Object {
     }
 
     construct {
-        settings = new Settings ("io.elementary.settings.display");
+        settings = new Settings ("org.orbylis.settings.display");
     }
 
     public void arrange_monitors (Gee.LinkedList<VirtualMonitor> virtual_monitors) {

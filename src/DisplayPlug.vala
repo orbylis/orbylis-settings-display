@@ -35,7 +35,7 @@ public class Display.Plug : Switchboard.Plug {
         settings.set ("display/night-light", "night-light");
         settings.set ("display/filters", "filters");
         Object (category: Category.HARDWARE,
-                code_name: "com.oculusdesktop.settings.display",
+                code_name: "org.orbylis.settings.display",
                 display_name: _("Displays"),
                 description: _("Configure resolution and position of monitors and projectors"),
                 icon: "preferences-desktop-display",
@@ -61,7 +61,7 @@ public class Display.Plug : Switchboard.Plug {
                 stack.add_titled (nightlight_view, "night-light", _("Night Light"));
             }
 
-            var filters_settings_schema = SettingsSchemaSource.get_default ().lookup ("io.elementary.desktop.wm.accessibility", true);
+            var filters_settings_schema = SettingsSchemaSource.get_default ().lookup ("org.orbylis.desktop.wm.accessibility", true);
             if (filters_settings_schema != null && filters_settings_schema.has_key ("colorblindness-correction-filter")) {
                 var filters_view = new FiltersView ();
                 stack.add_titled (filters_view, "filters", _("Filters"));

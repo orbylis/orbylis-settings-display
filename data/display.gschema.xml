@@ -1,5 +1,5 @@
 <schemalist>
-  <schema id="io.elementary.settings.display" path="/io/elementary/settings/display/">
+  <schema id="org.orbylis.settings.display" path="/org/orbylis/settings/display/">
 
     <key name="preferred-display-layouts" type="a{sv}">
       <default>{}</default>

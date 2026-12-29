@@ -139,7 +139,7 @@ public class FakeSensor : Object {
     public bool has_accelerometer { get { return true; } }
 }
 
-[DBus (name = "com.oculusdesktop.AudioNetwork1")]
+[DBus (name = "org.orbylis.AudioNetwork1")]
 public class FakeAudio : Object {
     public static string cast = "";
 
@@ -181,12 +181,12 @@ void start_fake_services () {
             connection.register_object ("/org/gnome/Mutter/DisplayConfig", new FakeMutter ());
             connection.register_object ("/org/gnome/SettingsDaemon/Color", new FakeColor ());
             connection.register_object ("/net/hadess/SensorProxy", new FakeSensor ());
-            connection.register_object ("/com/oculusdesktop/AudioNetwork1", new FakeAudio ());
+            connection.register_object ("/org/orbylis/AudioNetwork1", new FakeAudio ());
             connection.register_object ("/org/freedesktop/portal/desktop", new FakePortal ());
             string[] names = {
                 "org.freedesktop.portal.Desktop",
                 "org.gnome.Mutter.DisplayConfig", "org.gnome.SettingsDaemon.Color",
-                "net.hadess.SensorProxy", "com.oculusdesktop.AudioNetwork1"
+                "net.hadess.SensorProxy", "org.orbylis.AudioNetwork1"
             };
             foreach (unowned string name in names) {
                 connection.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus",

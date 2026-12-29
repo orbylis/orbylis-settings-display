@@ -15,5 +15,5 @@ gresource = gnome.compile_resources(
 install_data(
     'display.gschema.xml',
     install_dir: datadir / 'glib-2.0' / 'schemas',
-    rename: 'com.oculusdesktop.settings.display.gschema.xml'
+    rename: 'org.orbylis.settings.display.gschema.xml'
 )

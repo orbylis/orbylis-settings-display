@@ -176,7 +176,7 @@ public class Display.FiltersView : Gtk.Box {
 
         append (scrolled);
 
-        var a11y_settings = new Settings ("io.elementary.desktop.wm.accessibility");
+        var a11y_settings = new Settings ("org.orbylis.desktop.wm.accessibility");
         a11y_settings.bind ("colorblindness-correction-filter-strength", colorblindness_adjustment, "value", DEFAULT);
         a11y_settings.bind ("enable-monochrome-filter", grayscale_switch, "active", DEFAULT);
         a11y_settings.bind ("enable-monochrome-filter", grayscale_scale, "sensitive", DEFAULT);
@@ -309,7 +309,7 @@ public class Display.FiltersView : Gtk.Box {
 
         static construct {
             provider = new Gtk.CssProvider ();
-            provider.load_from_resource ("/com/oculusdesktop/settings/display/Filters.css");
+            provider.load_from_resource ("/org/orbylis/settings/display/Filters.css");
         }
 
         construct {

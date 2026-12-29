@@ -39,7 +39,7 @@ public class Display.MonitorMode : GLib.Object {
     public double preferred_scale { get; set; }
     public bool is_preferred { get; set; }
     public bool is_current { get; set; }
-    // Oculus: mutter lists a variable refresh rate (VRR) mode next to the fixed one of the same size.
+    // Orbylis: mutter lists a variable refresh rate (VRR) mode next to the fixed one of the same size.
     public bool is_variable { get; set; default = false; }
 
     public double[] supported_scales;

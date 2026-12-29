@@ -194,7 +194,7 @@ void test_layout_is_remembered () {
 
 void test_disabled_screen () {
     FakeMutter.external_disabled = true;
-    new Settings ("io.elementary.settings.display").reset ("preferred-display-layouts");
+    new Settings ("org.orbylis.settings.display").reset ("preferred-display-layouts");
     manager ().get_monitor_config ();
     assert_cmpint (manager ().virtual_monitor_number, CompareOperator.EQ, 2);
     assert_false (screen ("HDMI-1").is_active);
@@ -353,12 +353,12 @@ void test_night_light () {
 }
 
 void test_filters () {
-    if (!has_schema ("io.elementary.desktop.wm.accessibility")) {
+    if (!has_schema ("org.orbylis.desktop.wm.accessibility")) {
         Test.skip ("the window manager's settings are not installed");
         return;
     }
 
-    var settings = new Settings ("io.elementary.desktop.wm.accessibility");
+    var settings = new Settings ("org.orbylis.desktop.wm.accessibility");
     var view = new Display.FiltersView ();
     var radios = find_all (view, typeof (Gtk.CheckButton));
     var strength = (Gtk.Scale) find_all (view, typeof (Gtk.Scale))[0];
@@ -398,7 +398,7 @@ void screens_up () {
     FakeMutter.refuse = false;
     FakeAudio.cast = "";
     AtomicInt.set (ref FakeColor.snoozed, 0);
-    new Settings ("io.elementary.settings.display").reset ("preferred-display-layouts");
+    new Settings ("org.orbylis.settings.display").reset ("preferred-display-layouts");
     manager ().get_monitor_config ();
 }
 
@@ -420,7 +420,7 @@ void screens_down () {
         }
     }
     reset_schema ("org.gnome.settings-daemon.plugins.color");
-    reset_schema ("io.elementary.desktop.wm.accessibility");
+    reset_schema ("org.orbylis.desktop.wm.accessibility");
 }
 
 void add_case (TestSuite suite, string name, owned TestFixtureFunc test) {

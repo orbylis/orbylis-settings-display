@@ -386,12 +386,12 @@ public class Display.DisplayWidget : Gtk.Box {
         check_position ();
     }
 
-    private const string VRR_SCHEMA = "io.elementary.desktop.wm.behavior";
+    private const string VRR_SCHEMA = "org.orbylis.desktop.wm.behavior";
     private const string VRR_KEY = "vrr-mode";
     private const string[] VRR_VALUES = { "off", "fullscreen", "always" };
 
     /**
-     * Oculus (oculus/vrr): the variable refresh rate policy lives in Gala. Only shown for monitors that
+     * Orbylis (orbylis/vrr): the variable refresh rate policy lives in Gala. Only shown for monitors that
      * offer a variable mode, and only when this Gala has the setting.
      */
     private Gtk.Widget? create_vrr_row () {

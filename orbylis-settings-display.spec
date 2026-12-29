@@ -1,10 +1,10 @@
 
-Name:           oculus-settings-display
+Name:           orbylis-settings-display
 Version:        27.0
 Release:        %autorelease -b 15
 Summary:        Display settings page
 License:        GPL-2.0-or-later AND GPL-3.0-or-later AND LGPL-2.0-or-later AND LGPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-settings-display
+URL:            https://github.com/orbylis/orbylis-settings-display
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -36,7 +36,7 @@ The page of System Settings for screen arrangement, resolution, scale and Night
 Light.
 
 It originated at elementary OS (https://github.com/elementary/settings-display)
-and is now maintained by Oculus Desktop.
+and is now maintained by Orbylis Desktop.
 
 %prep
 %autosetup
@@ -47,7 +47,7 @@ and is now maintained by Oculus Desktop.
 
 %install
 %meson_install
-%find_lang com.oculusdesktop.settings.display
+%find_lang org.orbylis.settings.display
 
 %check
 # as the repositories' CI runs them: a virtual X display, no accessibility bus, software rendering
@@ -55,11 +55,11 @@ export LANG=C.UTF-8 NO_AT_BRIDGE=1 GTK_A11Y=none GSK_RENDERER=cairo GSETTINGS_BA
 export XDG_RUNTIME_DIR="$(mktemp -d)"
 xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpath_builddir} --print-errorlogs --timeout-multiplier 3
 
-%files -f com.oculusdesktop.settings.display.lang
+%files -f org.orbylis.settings.display.lang
 %license COPYING
 %{_libdir}/switchboard-3/
-%{_datadir}/glib-2.0/schemas/com.oculusdesktop.settings.display.gschema.xml
-%{_metainfodir}/com.oculusdesktop.settings.display.metainfo.xml
+%{_datadir}/glib-2.0/schemas/org.orbylis.settings.display.gschema.xml
+%{_metainfodir}/org.orbylis.settings.display.metainfo.xml
 
 %changelog
 %autochangelog
