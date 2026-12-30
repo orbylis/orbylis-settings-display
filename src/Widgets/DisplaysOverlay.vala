@@ -75,7 +75,7 @@ public class Display.DisplaysOverlay : Gtk.Box {
     private MonitorLabel[] monitor_labels = {};
 
     construct {
-        add_css_class (Granite.STYLE_CLASS_VIEW);
+        add_css_class ("view");
 
         overlay = new Gtk.Overlay ();
         append (overlay);

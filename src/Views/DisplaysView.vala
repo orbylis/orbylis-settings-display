@@ -66,7 +66,7 @@ public class Display.DisplaysView : Gtk.Box {
             button_box.append (apply_button);
 
             var action_bar = new Gtk.ActionBar ();
-            action_bar.add_css_class (Granite.STYLE_CLASS_FLAT);
+            action_bar.add_css_class ("flat");
 
             unowned Display.MonitorManager monitor_manager = Display.MonitorManager.get_default ();
             if (monitor_manager.global_scale_required) {
